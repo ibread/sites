@@ -10,33 +10,34 @@ body{font-family:-apple-system,system-ui,sans-serif;background:#f8f9fa;padding:2
 .card{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.08)}
 h1{font-size:1.2em;margin-bottom:4px}
 .week{color:#888;font-size:.85em;margin-bottom:12px}
-.banner{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:10px;padding:12px;font-size:.86em;line-height:1.5;margin-bottom:14px}
-.meta{color:#64748b;font-size:.8em;margin-bottom:10px}
-.day{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #f0f0f0}
+.banner{background:#fef3c7;border:1px solid #f59e0b;color:#92400e;border-radius:10px;padding:10px 12px;font-size:.85em;line-height:1.45;margin-bottom:14px}
+.day{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0}
 .day:last-of-type{border-bottom:none}
 .day-name{font-weight:600;color:#333;white-space:nowrap}
 .day-action{color:#666;font-size:.9em;text-align:right}
 .day-action.school{color:#2563eb}
 .day-action.bus{color:#16a34a}
 .day-action.absent{color:#dc2626}
+.recipients{margin-top:12px;padding-top:10px;border-top:1px solid #f0f0f0;color:#666;font-size:.78em;line-height:1.4}
 .btn{display:block;text-align:center;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:1em;margin-top:12px}
-.btn-mailto{background:#94a3b8;pointer-events:none}
-.note{text-align:center;color:#64748b;font-size:.78em;margin-top:12px;line-height:1.5}
+.btn-mailto{background:#64748b}
+.btn-mailto:active{background:#475569}
+.note{text-align:center;color:#888;font-size:.75em;margin-top:12px;line-height:1.4}
 </style>
 </head>
 <body>
 <div class="card">
 <h1>📧 Que's Pickup Schedule</h1>
 <div class="week" id="week-range"></div>
-<div class="banner">❄️ <strong>本周为 BSB 寒假（12/14 – 1/3），学校停课，无需发送接送邮件。</strong><br>春季学期 2027-01-04（周一）开学。日历中 12/18（周五）15:30–15:40 残留一条「学校接孔雀玥玥（焦姐）」循环事件，已按寒假停课忽略。</div>
-<div class="meta">当前核实收件人（开学后恢复）：Ms Stacy Kobado (stacy.kobado@bsbsanlitun.com)、Bus Team / Emma Li (sltbus@bsbsanlitun.com)</div>
+<div class="banner">❄️ <strong>本周为 BSB 寒假停课周（12/14–1/3，春季学期 1/4 开学）</strong>：两娃在崇礼滑雪，无需发送接送邮件。周四 12/24 日历中的「小区接孔雀玥玥」属假期残留重复事件，已按放假忽略。</div>
 <div id="schedule"></div>
+<div class="recipients">核对收件人（开学后恢复使用）：Ms Stacy Kobado (stacy.kobado@bsbsanlitun.com) &amp; Bus Team (sltbus@bsbsanlitun.com)</div>
 </div>
-<a class="btn btn-mailto" id="mailto-btn" aria-disabled="true" href="#">❄️ 本周寒假停课，无需发送邮件</a>
-<p class="note">仅作 Amy 确认用页面，不会自动发送邮件 · 日历读取时间：2026-12-13 19:00:23</p>
+<a class="btn btn-mailto" id="mailto-btn" href="#">📨 Preview Draft (No Need to Send This Week)</a>
+<p class="note">仅在 Amy 确认需要时手动打开邮件客户端，不会自动发送。本周寒假无需发送。</p>
 
 <script>
-const data = {"weekRange": "Week of 12/14 - 12/18 (BSB Winter Holiday · 寒假无需发送)", "days": [{"label": "Mon (12/14)", "action": "Winter Holiday (No school)", "type": "absent"}, {"label": "Tue (12/15)", "action": "Winter Holiday (No school)", "type": "absent"}, {"label": "Wed (12/16)", "action": "Winter Holiday (No school)", "type": "absent"}, {"label": "Thu (12/17)", "action": "Winter Holiday (No school)", "type": "absent"}, {"label": "Fri (12/18)", "action": "Winter Holiday (日历残留学校接送，已忽略)", "type": "absent"}], "mailto": "mailto:stacy.kobado@bsbsanlitun.com,sltbus@bsbsanlitun.com?subject=No%20pickup%20email%20needed%20%E2%80%94%20Winter%20Holiday%20%2812/14%20-%2012/18%29&body=Dear%20Ms%20Kobado%20and%20Emma%2C%0D%0A%0D%0ABSB%20Sanlitun%20is%20on%20Winter%20Holiday%20from%2012/14%20through%201/3%20%28Spring%20Term%20starts%20Monday%2C%201/4%29.%0D%0ANo%20school%20pickup%20email%20is%20needed%20for%20the%20week%20of%2012/14%20-%2012/18.%0D%0A%0D%0ABest%20regards%2C%0D%0A%0D%0AAmy", "gmail": "https://mail.google.com/mail/?view=cm&to=stacy.kobado%40bsbsanlitun.com%2Csltbus%40bsbsanlitun.com&su=No%20pickup%20email%20needed%20%E2%80%94%20Winter%20Holiday%20%2812/14%20-%2012/18%29&body=Dear%20Ms%20Kobado%20and%20Emma%2C%0A%0ABSB%20Sanlitun%20is%20on%20Winter%20Holiday%20from%2012/14%20through%201/3%20%28Spring%20Term%20starts%20Monday%2C%201/4%29.%0ANo%20school%20pickup%20email%20is%20needed%20for%20the%20week%20of%2012/14%20-%2012/18.%0A%0ABest%20regards%2C%0A%0AAmy"};
+const data = {"weekRange": "Week of 12/21 - 12/25 (Winter Holiday — No School)", "days": [{"label": "Mon (12/21)", "action": "Winter holiday (No school)", "type": "absent"}, {"label": "Tue (12/22)", "action": "Winter holiday (No school)", "type": "absent"}, {"label": "Wed (12/23)", "action": "Winter holiday (No school)", "type": "absent"}, {"label": "Thu (12/24)", "action": "Winter holiday (No school · 日历残留小区接送)", "type": "absent"}, {"label": "Fri (12/25)", "action": "Winter holiday (No school)", "type": "absent"}], "mailto": "mailto:stacy.kobado@bsbsanlitun.com,sltbus@bsbsanlitun.com?subject=Que%27s%20schedule%20for%20the%20upcoming%20week%20%2812/21%20-%2012/25%29%20%E2%80%94%20Winter%20Holiday%20%28No%20School%29&body=Dear%20Ms%20Kobado%20and%20Emma%2C%0A%0AI%20hope%20you%20are%20having%20a%20wonderful%20winter%20break.%0A%0AAs%20BSB%20Sanlitun%20is%20on%20winter%20holiday%20from%2012/14%20to%201/3%20%28Spring%20Term%20begins%20Monday%2C%201/4%29%2C%20Que%20will%20not%20have%20school%20or%20require%20pickup%20next%20week%20%2812/21%20-%2012/25%29.%20No%20pickup%20email%20needs%20to%20be%20sent%20for%20this%20week.%0A%0ABest%20regards%2C%0A%0AAmy", "gmail": "https://mail.google.com/mail/?view=cm&to=stacy.kobado%40bsbsanlitun.com%2Csltbus%40bsbsanlitun.com&su=Que%27s%20schedule%20for%20the%20upcoming%20week%20%2812/21%20-%2012/25%29%20%E2%80%94%20Winter%20Holiday%20%28No%20School%29&body=Dear%20Ms%20Kobado%20and%20Emma%2C%0A%0AI%20hope%20you%20are%20having%20a%20wonderful%20winter%20break.%0A%0AAs%20BSB%20Sanlitun%20is%20on%20winter%20holiday%20from%2012/14%20to%201/3%20%28Spring%20Term%20begins%20Monday%2C%201/4%29%2C%20Que%20will%20not%20have%20school%20or%20require%20pickup%20next%20week%20%2812/21%20-%2012/25%29.%20No%20pickup%20email%20needs%20to%20be%20sent%20for%20this%20week.%0A%0ABest%20regards%2C%0A%0AAmy"};
 
 document.getElementById('week-range').textContent = data.weekRange;
 
@@ -48,6 +49,8 @@ data.days.forEach(d => {
   div.innerHTML = `<span class="day-name">${d.label}</span><span class="day-action ${classMap[d.type]||''}">${d.action}</span>`;
   container.appendChild(div);
 });
+
+document.getElementById('mailto-btn').href = data.mailto;
 </script>
 </body>
 </html>
