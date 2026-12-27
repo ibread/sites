@@ -154,7 +154,7 @@ function showDetail(id, noHash) {
     `<div class="panel"><h3>👃 ZQ 实测品鉴</h3>` +
       `<div style="font-size:11.5px;color:#7a6c60">官方风味</div><div class="pillrow">${offPills}</div>` +
       `<div style="font-size:11.5px;color:#2f6846;margin-top:10px">ZQ 闻到 / 喝到</div><div class="pillrow">${zqPills}</div>` +
-      `<div class="quote"><b>干香：</b>${b.aroma}${b.taste ? "<br><b>入口：</b>" + b.taste : ""}</div>` +
+      `<div class="quote"><b>干香：</b>${b.aroma}${b.bloom ? "<br><b>湿香/焖蒸：</b>" + b.bloom : ""}${b.taste ? "<br><b>入口：</b>" + b.taste : ""}</div>` +
     `</div>` +
     `<div class="panel"><h3>📋 豆子档案</h3><div class="grid">` +
       `<div class="kv"><div class="k">烘焙商</div><div class="v">${b.roaster}${b.series ? " (" + b.series + ")" : ""}</div></div>` +
